@@ -1,0 +1,16 @@
+{
+  "name": "pemweb-tugas-1-4",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm install --prefix backend && npm install --prefix frontend && npm install --prefix tugas-3-dummy && npm run db:setup --prefix backend",
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "dev:tugas3": "npm run dev --prefix tugas-3-dummy",
+    "build": "npm run build --prefix frontend",
+    "lint": "npm run lint --prefix frontend",
+    "test": "npm test --prefix frontend",
+    "studio": "npm run studio --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
